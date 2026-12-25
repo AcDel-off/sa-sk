@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Netcode;
@@ -191,7 +192,21 @@ public class MultiplayerBootstrap : MonoBehaviour
 
         // 3. Хост грузит сцену сам (себе сообщения он не получает)
         currentSceneName = sceneName;
-        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+        //SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+        StartCoroutine(LoadRoutine(sceneName));
+    }
+
+    private IEnumerator LoadRoutine(string sceneName)
+    {
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+        op.allowSceneActivation = false; //не переключать сцену сразу
+
+        while (op.progress < 1f)
+        {
+            yield return null;
+        }
+
+        op.allowSceneActivation = true; //загружаем сцену
     }
 
     // Клиент получил команду грузить сцену
@@ -201,7 +216,8 @@ public class MultiplayerBootstrap : MonoBehaviour
 
         payload.ReadValueSafe(out string sceneName);
         currentSceneName = sceneName;
-        SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+        //SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
+        StartCoroutine(LoadRoutine(sceneName));
     }
 
     // Клиент отчитался о загрузке — спавним его игрока в новой сцене

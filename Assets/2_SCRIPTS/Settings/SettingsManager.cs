@@ -7,20 +7,10 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private LocalizationName localization = LocalizationName.ru;
     public Action<int> OnLocalizationChanged;
     public int GetLocalizationIndex => (int)localization;
-    public static SettingsManager Instance { get; private set; }
     private const string LANGUAGE = "Language";
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-
         if (PlayerPrefs.HasKey(LANGUAGE))
         {
             ChangeLocalization(PlayerPrefs.GetInt(LANGUAGE));

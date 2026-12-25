@@ -36,12 +36,12 @@ public class TextLocalization : MonoBehaviour
 
     void Awake()
     {
-        if (SettingsManager.Instance != null)
-        {
-            localizationIndex = SettingsManager.Instance.GetLocalizationIndex;
+        //if (SettingsManager.Instance != null)
+        //{
+        //    localizationIndex = SettingsManager.Instance.GetLocalizationIndex;
 
-            SettingsManager.Instance.OnLocalizationChanged += ChangeText;
-        }
+        //    SettingsManager.Instance.OnLocalizationChanged += ChangeText;
+        //}
 
         currentText = GetComponent<TextMeshProUGUI>();
         ChangeText(localizationIndex);
@@ -52,11 +52,11 @@ public class TextLocalization : MonoBehaviour
         currentText.text = localization.GetText(index);
     }
 
-    private void OnDestroy()
-    {
-        if (SettingsManager.Instance != null)
-        {
-            SettingsManager.Instance.OnLocalizationChanged -= ChangeText;
-        }
-    }
+    //private void OnDestroy()
+    //{
+    //    if (SettingsManager.Instance != null)
+    //    {
+    //        SettingsManager.Instance.OnLocalizationChanged -= ChangeText;
+    //    }
+    //}
 }

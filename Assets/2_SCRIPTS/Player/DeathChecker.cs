@@ -11,11 +11,6 @@ public class DeathChecker : MonoBehaviour
 
     private void Awake()
     {
-        RegistrateSystem();
-    }
-
-    private void RegistrateSystem()
-    {
         if (_blackScreen == null)
         {
             _blackScreen = FindFirstObjectByType<GameScreenUI>().GetBlackScreen().GetComponent<Image>();
@@ -45,8 +40,6 @@ public class DeathChecker : MonoBehaviour
 
     private IEnumerator ScreenFade()
     {
-        RegistrateSystem();
-
         _playerMovement.enabled = false;
 
         float timer = 0f, alfa = 0f;

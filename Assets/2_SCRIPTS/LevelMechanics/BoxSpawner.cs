@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class BoxSpawner : NetworkBehaviour
 {
@@ -16,7 +15,7 @@ public class BoxSpawner : NetworkBehaviour
 
         if (other.CompareTag("Box"))
         {
-            //RespawnBox(other.gameObject);
+            RespawnBox(other.gameObject);
             ///network
             if (!_boxesToSpawn.Contains(other.gameObject))
             {
@@ -41,6 +40,7 @@ public class BoxSpawner : NetworkBehaviour
 
     public void RespawnBox(GameObject box)
     {
+        //добавление в список отсутствующих объектов
         //if (!_boxesToSpawn.Contains(box))
         //{
         //    _boxesToSpawn.Add(box);
@@ -48,6 +48,7 @@ public class BoxSpawner : NetworkBehaviour
         //}
         int index = _boxesToSpawn.IndexOf(box);
 
+        //перемещение объектов из списка вместо создания новых
         if (_boxesToSpawn[index] != null && _boxesRigitbody[index] != null)
         {
             _boxesToSpawn[index].transform.position = _spawnPoint.position;
@@ -55,7 +56,7 @@ public class BoxSpawner : NetworkBehaviour
         }
         else
         {
-            Debug.Log("Error Find Box and it's Rigitbody");
+            Debug.LogError("Error Find Box and it's Rigitbody");
         }
     }
 }
