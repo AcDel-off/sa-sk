@@ -9,7 +9,7 @@ public class DeathChecker : MonoBehaviour
     [Header("Player Freeze")]
     [SerializeField] private PlayerMovement _playerMovement;
 
-    private void Awake()
+    private void RegistrateSystem()
     {
         if (_blackScreen == null)
         {
@@ -40,6 +40,8 @@ public class DeathChecker : MonoBehaviour
 
     private IEnumerator ScreenFade()
     {
+        RegistrateSystem(); //lazy loading
+
         _playerMovement.enabled = false;
 
         float timer = 0f, alfa = 0f;

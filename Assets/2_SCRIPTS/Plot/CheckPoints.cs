@@ -6,7 +6,7 @@ public class CheckPoints : MonoBehaviour
     private CharacterController _characterController;
     private Vector3 _currentCheckPoint = new Vector3(0f, 1f, 0f);
 
-    private void Start()
+    private void RegistratePlayer()
     {
         _player = gameObject;
         _characterController = _player.GetComponent<CharacterController>();
@@ -19,6 +19,11 @@ public class CheckPoints : MonoBehaviour
 
     public void RespawnPlayer()
     {
+        if (_characterController == null) //lazy loading
+        {
+            RegistratePlayer();
+        }
+
         _characterController.enabled = false;
         _player.transform.position = _currentCheckPoint;
         _characterController.enabled = true;

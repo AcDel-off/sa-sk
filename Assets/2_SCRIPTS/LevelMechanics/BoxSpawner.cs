@@ -17,35 +17,35 @@ public class BoxSpawner : NetworkBehaviour
         {
             RespawnBox(other.gameObject);
             ///network
-            if (!_boxesToSpawn.Contains(other.gameObject))
-            {
-                _boxesToSpawn.Add(other.gameObject);
-                _boxesRigitbody.Add(other.gameObject.GetComponent<Rigidbody>());
-            }
+            //if (!_boxesToSpawn.Contains(other.gameObject))
+            //{
+            //    _boxesToSpawn.Add(other.gameObject);
+            //    _boxesRigitbody.Add(other.gameObject.GetComponent<Rigidbody>());
+            //}
             ///network
         }
     }
 
     //NETWORK
-    public void SpawnBox()
-    {
-        if (_boxesToSpawn.Count == 0) return;
+    //public void SpawnBox()
+    //{
+    //    if (_boxesToSpawn.Count == 0) return;
 
-        RespawnBox(_boxesToSpawn[0]);
+    //    RespawnBox(_boxesToSpawn[0]);
 
-        _boxesToSpawn.Remove(_boxesToSpawn[0]);
-        _boxesRigitbody.Remove(_boxesRigitbody[0]);
-    }
+    //    _boxesToSpawn.Remove(_boxesToSpawn[0]);
+    //    _boxesRigitbody.Remove(_boxesRigitbody[0]);
+    //}
     //NETWORK
 
     public void RespawnBox(GameObject box)
     {
         //добавление в список отсутствующих объектов
-        //if (!_boxesToSpawn.Contains(box))
-        //{
-        //    _boxesToSpawn.Add(box);
-        //    _boxesRigitbody.Add(box.GetComponent<Rigidbody>());
-        //}
+        if (!_boxesToSpawn.Contains(box))
+        {
+            _boxesToSpawn.Add(box);
+            _boxesRigitbody.Add(box.GetComponent<Rigidbody>());
+        }
         int index = _boxesToSpawn.IndexOf(box);
 
         //перемещение объектов из списка вместо создания новых

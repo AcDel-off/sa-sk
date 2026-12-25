@@ -19,7 +19,7 @@ public class Trigger : NetworkBehaviour
     [Header("Tags")]
     [SerializeField] private List<string> _tagsToActivate = new List<string>{ "Player", "Box" }; 
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (!IsServer) return;
 
