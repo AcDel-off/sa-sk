@@ -1,0 +1,43 @@
+# Unity: генерируется автоматически
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity Version Control (Plastic)
+.plastic/
+ignore.conf
+
+# IDE
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Билды
+*.apk
+*.aab
+sysinfo.txt
+
+Assets/YughuesFreeMetalMaterials/
+Assets/TutorialInfo/
+Assets/Plugins/
+Assets/MK/
+Assets/Materials/
+Assets/GabrielAguiarProductions/
+Assets/AnimatedCosmos/
